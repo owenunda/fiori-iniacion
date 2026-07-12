@@ -1,9 +1,42 @@
-<mvc:View controllerName="logaligroup.invoices.controller.mainView"
+
+<mvc:View xmlns:core="sap.ui.core"
+    controllerName="logaligroup.invoices.controller.mainView"
     xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m">
-    <Page id="page" title="{i18n>title}">
-    <content>
-        <Text text="Hello, World!" />
-    </content>
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <content>
+            <!--  <Text id="" text="Hola mundo" /> -->
+            <Panel headerText="{i18n>SelectionScreen}">
+                <HBox alignItems="Center">
+                    <Label
+                        text="{i18n>ShipName}"
+                        labelFor="inputShipName"
+                        class="sapUiSmallMarginEnd"
+                    />
+                    <Input
+                        id="inputShipName"
+                        width="200px"
+                    />
+                    <Label
+                        id="labelCountry"
+                        text="{i18n>Country}"
+                        class="sapUiSmallMargin"
+                        labelFor="inputCountry"
+                    />
+                    <Select
+                        id="inputCountry"
+                        selectedKey="{selectionScreen>/CountryKey}"
+                        forceSelection="false"
+                        items="{selectionScreen>/Countries}"
+                    >
+                        <core:Item key="{selectionScreen>key}" text="{selectionScreen>text}" />
+                    </Select>
+                </HBox>
+            </Panel>
+        </content>
     </Page>
 </mvc:View>
